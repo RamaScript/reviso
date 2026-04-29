@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviso — Recall. Revise. Remember.</title>
+  <meta name="description" content="Reviso helps students remember what they study with simple topic tracking and spaced repetition revision reminders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060817;
+      --bg-2: #0b1024;
+      --card: rgba(255,255,255,.08);
+      --card-2: rgba(255,255,255,.12);
+      --text: #eef4ff;
+      --muted: #a8b3cf;
+      --blue: #246bff;
+      --purple: #8b35ff;
+      --cyan: #12d6b5;
+      --green: #34f5a1;
+      --border: rgba(255,255,255,.14);
+      --shadow: 0 30px 80px rgba(0,0,0,.45);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(36,107,255,.35), transparent 35%),
+        radial-gradient(circle at 80% 10%, rgba(139,53,255,.35), transparent 32%),
+        radial-gradient(circle at 50% 80%, rgba(18,214,181,.15), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; opacity: .08; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .orb { position: absolute; border-radius: 999px; filter: blur(30px); opacity: .65; pointer-events: none; }
+    .orb.one { width: 240px; height: 240px; background: var(--blue); top: 120px; left: -100px; animation: float 8s infinite ease-in-out; }
+    .orb.two { width: 180px; height: 180px; background: var(--purple); top: 420px; right: -80px; animation: float 10s infinite ease-in-out reverse; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-28px)} }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(6,8,23,.72);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: -.04em; font-size: 24px; }
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 14px 36px rgba(36,107,255,.28);
+      position: relative; overflow: hidden;
+    }
+    .logo-mark::before { content: "R"; font-weight: 900; font-size: 25px; color: white; }
+    .logo-mark::after { content: ""; position: absolute; width: 20px; height: 4px; border-radius: 99px; background: var(--cyan); left: 5px; top: 14px; box-shadow: 0 8px 0 var(--cyan), 0 16px 0 var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid var(--border); color: white; }
+
+    .hero { position: relative; z-index: 1; padding: 84px 0 70px; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 46px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px;
+      border: 1px solid var(--border); background: rgba(255,255,255,.07); border-radius: 999px;
+      color: #dbe6ff; font-weight: 700; font-size: 13px; margin-bottom: 24px;
+    }
+    .pulse { width: 9px; height: 9px; border-radius: 99px; background: var(--green); box-shadow: 0 0 0 7px rgba(52,245,161,.14); }
+    h1 { font-size: clamp(44px, 7vw, 86px); line-height: .96; letter-spacing: -.075em; font-weight: 900; margin-bottom: 24px; }
+    .grad { background: linear-gradient(135deg, #fff 8%, #cdd8ff 38%, #8d86ff 62%, #27e8c8 92%); -webkit-background-clip: text; color: transparent; }
+    .hero p { font-size: clamp(17px, 2vw, 21px); line-height: 1.7; color: var(--muted); max-width: 650px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 22px; border-radius: 16px; font-weight: 800; border: 1px solid transparent;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--purple)); box-shadow: 0 18px 40px rgba(36,107,255,.32); }
+    .btn-secondary { background: rgba(255,255,255,.08); border-color: var(--border); color: #e8eeff; }
+    .trust { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .trust span { display: inline-flex; gap: 8px; align-items: center; }
+    .check { color: var(--cyan); }
+
+    .phone-wrap { position: relative; min-height: 620px; display: grid; place-items: center; }
+    .phone {
+      width: min(360px, 90vw); border-radius: 42px; padding: 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,.35), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.25); box-shadow: var(--shadow);
+      transform: rotate(2deg);
+    }
+    .screen {
+      border-radius: 32px; overflow: hidden; background: #081027; min-height: 640px; padding: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .screen-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--green)); }
+    .mini { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .screen h3 { font-size: 30px; letter-spacing: -.05em; margin-bottom: 6px; }
+    .due-card {
+      margin-top: 22px; padding: 20px; border-radius: 26px; background: linear-gradient(135deg, rgba(36,107,255,.95), rgba(139,53,255,.95));
+      box-shadow: 0 20px 50px rgba(36,107,255,.24);
+    }
+    .due-card .num { font-size: 58px; font-weight: 900; letter-spacing: -.07em; }
+    .due-card p { color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.5; }
+    .topic-list { display: grid; gap: 12px; margin-top: 20px; }
+    .topic {
+      display: flex; justify-content: space-between; gap: 12px; align-items: center;
+      padding: 15px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 20px;
+    }
+    .topic b { display: block; font-size: 14px; margin-bottom: 4px; }
+    .topic small { color: var(--muted); }
+    .tag { padding: 7px 9px; border-radius: 999px; background: rgba(18,214,181,.14); color: var(--cyan); font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .floating-card {
+      position: absolute; width: 210px; padding: 16px; border-radius: 24px; background: rgba(255,255,255,.1); border: 1px solid var(--border); backdrop-filter: blur(20px); box-shadow: var(--shadow);
+    }
+    .floating-card.left { left: 0; top: 90px; animation: float 7s infinite ease-in-out; }
+    .floating-card.right { right: 0; bottom: 80px; animation: float 8s infinite ease-in-out reverse; }
+    .floating-card b { display: block; margin-bottom: 7px; }
+    .floating-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    section { position: relative; z-index: 1; padding: 86px 0; }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto 44px; }
+    .eyebrow { color: var(--cyan); font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 12px; }
+    h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.03; letter-spacing: -.065em; margin-bottom: 18px; }
+    .section-head p { color: var(--muted); font-size: 18px; line-height: 1.7; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card {
+      padding: 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); box-shadow: 0 18px 50px rgba(0,0,0,.18);
+      transition: transform .22s ease, background .22s ease;
+    }
+    .feature-card:hover { transform: translateY(-6px); background: var(--card-2); }
+    .icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(135deg, rgba(36,107,255,.22), rgba(139,53,255,.22)); margin-bottom: 18px; font-size: 24px; }
+    .feature-card h3 { font-size: 22px; letter-spacing: -.04em; margin-bottom: 10px; }
+    .feature-card p { color: var(--muted); line-height: 1.65; }
+
+    .timeline {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 30px;
+    }
+    .day {
+      padding: 20px 14px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid var(--border); text-align: center;
+    }
+    .day b { font-size: 24px; display: block; }
+    .day span { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .day.hot { background: linear-gradient(135deg, rgba(36,107,255,.9), rgba(139,53,255,.9)); }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .big-card { padding: 36px; border-radius: 34px; background: rgba(255,255,255,.08); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; position: relative; }
+    .big-card::after { content:""; position:absolute; width:220px; height:220px; border-radius:999px; background:rgba(18,214,181,.16); right:-70px; bottom:-90px; filter: blur(12px); }
+    .big-card h3 { font-size: 34px; letter-spacing: -.05em; margin-bottom: 14px; position: relative; z-index: 1; }
+    .big-card p, .big-card li { color: var(--muted); line-height: 1.75; position: relative; z-index: 1; }
+    .big-card ul { list-style: none; display: grid; gap: 12px; margin-top: 20px; }
+    .big-card li::before { content: "✓"; color: var(--cyan); font-weight: 900; margin-right: 10px; }
+
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .price-card {
+      padding: 30px; border-radius: 30px; background: rgba(255,255,255,.08); border: 1px solid var(--border); position: relative; overflow: hidden;
+    }
+    .price-card.featured { background: linear-gradient(145deg, rgba(36,107,255,.26), rgba(139,53,255,.24)); border-color: rgba(255,255,255,.28); transform: scale(1.03); }
+    .price-card h3 { font-size: 24px; margin-bottom: 12px; }
+    .price { font-size: 48px; font-weight: 900; letter-spacing: -.06em; margin: 14px 0; }
+    .price small { font-size: 15px; color: var(--muted); letter-spacing: 0; }
+    .price-card p { color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .price-card ul { display: grid; gap: 12px; list-style: none; color: #dce6ff; }
+    .price-card li::before { content: "✓"; color: var(--green); margin-right: 10px; font-weight: 900; }
+
+    .cta-box { text-align: center; padding: 58px 28px; border-radius: 40px; background: linear-gradient(135deg, rgba(36,107,255,.85), rgba(139,53,255,.85)); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .cta-box::before { content:""; position:absolute; inset:-2px; background: radial-gradient(circle at top left, rgba(255,255,255,.28), transparent 35%); }
+    .cta-box h2, .cta-box p, .cta-box .actions { position: relative; z-index: 1; }
+    .cta-box p { color: rgba(255,255,255,.82); max-width: 700px; margin: 0 auto; font-size: 18px; line-height: 1.7; }
+    .cta-box .actions { justify-content: center; }
+
+    footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,.1); color: var(--muted); position: relative; z-index: 1; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; }
+    .footer-links a:hover { color: white; }
+
+    .reveal { opacity: 0; transform: translateY(24px); animation: reveal .7s ease forwards; }
+    @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split, .pricing { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .timeline { grid-template-columns: repeat(3, 1fr); }
+      .phone-wrap { min-height: auto; margin-top: 30px; }
+      .floating-card { display: none; }
+      .nav-links { display: none; }
+      .price-card.featured { transform: none; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .grid-3, .timeline { grid-template-columns: 1fr; }
+      .hero { padding-top: 52px; }
+      .screen { min-height: 560px; }
+      .actions .btn { width: 100%; }
+      .footer-grid { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <header>
+    <nav class="container">
+      <a class="brand" href="#"><span class="logo-mark"></span> Reviso</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a class="nav-cta" href="#download">Join Waitlist</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="badge"><span class="pulse"></span> Spaced repetition made brutally simple</div>
+          <h1>Recall. Revise. <span class="grad">Remember.</span></h1>
+          <p>Reviso helps students add what they studied today and automatically reminds them when to revise it using simple spaced repetition intervals. No overthinking. No messy notebooks. No forgetting quietly in the corner.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#download">Start with 100 free topics</a>
+            <a class="btn btn-secondary" href="#how">See how it works</a>
+          </div>
+          <div class="trust">
+            <span><b class="check">✓</b> SQLite offline-first</span>
+            <span><b class="check">✓</b> Firebase cloud sync</span>
+            <span><b class="check">✓</b> Simple revision reminders</span>
+          </div>
+        </div>
+
+        <div class="phone-wrap reveal" style="animation-delay:.12s">
+          <div class="floating-card left">
+            <b>Next revision</b>
+            <p>Thermodynamics is due tomorrow. Reviso remembers so you don’t have to.</p>
+          </div>
+          <div class="phone">
+            <div class="screen">
+              <div class="screen-top">
+                <div>
+                  <div class="mini">Today</div>
+                  <h3>Review Queue</h3>
+                </div>
+                <div class="avatar"></div>
+              </div>
+              <div class="due-card">
+                <div class="num">12</div>
+                <p>topics due for revision today based on your study timeline.</p>
+              </div>
+              <div class="topic-list">
+                <div class="topic"><div><b>Fundamental Rights</b><small>Polity • Day 3</small></div><span class="tag">Due</span></div>
+                <div class="topic"><div><b>Trigonometry Basics</b><small>Math • Day 7</small></div><span class="tag">Due</span></div>
+                <div class="topic"><div><b>Photosynthesis</b><small>Biology • Day 14</small></div><span class="tag">Due</span></div>
+                <div class="topic"><div><b>Arrays in C++</b><small>Programming • Day 1</small></div><span class="tag">New</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card right">
+            <b>Zero friction</b>
+            <p>Add a topic in seconds. Reviso handles the revision calendar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Core Features</div>
+          <h2>Built for students who study today and forget next week.</h2>
+          <p>Reviso keeps the MVP sharp: add topics, generate revision dates, remind the user, track completion, and sync safely.</p>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card"><div class="icon">✍️</div><h3>Add Topics Fast</h3><p>Add topic name, subject, study date, and optional notes without turning studying into data entry punishment.</p></div>
+          <div class="feature-card"><div class="icon">🧠</div><h3>Spaced Repetition</h3><p>Automatic revision schedule for Day 1, Day 3, Day 7, Day 14, Day 30, and Day 60.</p></div>
+          <div class="feature-card"><div class="icon">🔔</div><h3>Smart Reminders</h3><p>Daily notifications tell students exactly what needs revision today and what is overdue.</p></div>
+          <div class="feature-card"><div class="icon">📚</div><h3>Subject Grouping</h3><p>Organize topics by subjects like Math, Polity, Biology, DSA, History, or custom groups.</p></div>
+          <div class="feature-card"><div class="icon">✅</div><h3>Mark Revised</h3><p>Students can mark topics as revised, skipped, or missed so the app keeps revision history clean.</p></div>
+          <div class="feature-card"><div class="icon">☁️</div><h3>Offline + Sync</h3><p>SQLite keeps the app fast offline, while Firebase backs up and syncs data across devices.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">How It Works</div>
+          <h2>One topic becomes a revision timeline automatically.</h2>
+          <p>User studies. User adds topic. Reviso builds the schedule. That is the whole magic trick.</p>
+        </div>
+        <div class="timeline">
+          <div class="day hot"><b>Today</b><span>Topic added</span></div>
+          <div class="day"><b>D+1</b><span>Quick revision</span></div>
+          <div class="day"><b>D+3</b><span>Recall boost</span></div>
+          <div class="day"><b>D+7</b><span>Weekly lock</span></div>
+          <div class="day"><b>D+14</b><span>Memory check</span></div>
+          <div class="day"><b>D+30</b><span>Long-term review</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split">
+        <div class="big-card">
+          <h3>Designed for real student behavior.</h3>
+          <p>Students do not need another complicated productivity app. They need a tiny system that quietly saves them from forgetting.</p>
+          <ul>
+            <li>Home dashboard with today’s due topics</li>
+            <li>Overdue topics separated clearly</li>
+            <li>Upcoming revision calendar</li>
+            <li>Simple topic history and completion tracking</li>
+          </ul>
+        </div>
+        <div class="big-card">
+          <h3>Clean tech foundation.</h3>
+          <p>Reviso is built to be fast first and cloud-connected second. The app should not become slow just because the internet is having a bad day.</p>
+          <ul>
+            <li>SQLite for local database and offline usage</li>
+            <li>Firebase Auth for user accounts</li>
+            <li>Firestore for backup and sync</li>
+            <li>Local notifications for revision reminders</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Pricing</div>
+          <h2>Free enough to start. Paid only when users actually need more.</h2>
+          <p>No feature punishment. The limit is topic capacity, not learning power.</p>
+        </div>
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Free</h3>
+            <div class="price">₹0</div>
+            <p>Perfect for new students and casual revision tracking.</p>
+            <ul><li>100 topics free</li><li>Spaced repetition reminders</li><li>Subject grouping</li><li>Offline access</li></ul>
+          </div>
+          <div class="price-card featured">
+            <h3>Wallet Pack</h3>
+            <div class="price">₹100 <small>/ 100 topics</small></div>
+            <p>Buy topic capacity when needed. Simple and student-friendly.</p>
+            <ul><li>Add +100 topics</li><li>No subscription pressure</li><li>Lifetime topic capacity</li><li>Best for exam batches</li></ul>
+          </div>
+          <div class="price-card">
+            <h3>Unlimited</h3>
+            <div class="price">₹49 <small>/ month</small></div>
+            <p>For serious students who want unlimited tracking.</p>
+            <ul><li>Unlimited topics</li><li>Cloud backup</li><li>Multi-device sync</li><li>Best for power users</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Study once. Revise on time. Forget less.</h2>
+          <p>Reviso is being built for students who want a simple revision system without fake motivation drama. Add topics. Get reminders. Stay consistent.</p>
+          <div class="actions">
+            <a class="btn btn-secondary" href="mailto:hello@reviso.app?subject=Reviso%20Waitlist">Join Waitlist</a>
+            <a class="btn btn-secondary" href="privacy-policy.html">Read Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand"><span class="logo-mark"></span> Reviso</div>
+      <div>© <span id="year"></span> Reviso. Recall. Revise. Remember.</div>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
