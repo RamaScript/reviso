@@ -18,9 +18,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="alternate" type="application/rss+xml" title="Reviso Blog" href="https://ramascript.com/reviso/rss.xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -116,8 +116,8 @@
       <h2>Why use a spaced repetition calculator instead of manual diaries?</h2>
       <p>Writing revision dates by hand works for 3 chapters&mdash;then breaks down completely around chapter 20. By tracking <strong>Day 1, Day 3, Day 7, Day 14, Day 30, and Day 60</strong> automatically, you eliminate scheduling stress and spend every minute actually recalling concepts.</p>
       <h2>How to upgrade from this calculator to daily reminders</h2>
-      <p>Exporting an <code>.ics</code> file is great for a quick batch of chapters. When you study new topics every day for UPSC, JEE, NEET, or semester exams, the free <a href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcalculator_body" style="color:var(--cyan); text-decoration:underline;">Reviso Android app</a> tracks overdue items automatically, shows subject mastery, builds daily streaks, and quizzes you with the AI Study Coach.</p>
-      <p>Next reads: <a href="spaced-repetition-guide.html" style="color:var(--cyan); text-decoration:underline;">Spaced Repetition Guide</a> &bull; <a href="upsc-revision-tracker.html" style="color:var(--cyan); text-decoration:underline;">UPSC Revision Strategy</a> &bull; <a href="jee-neet-revision-planner.html" style="color:var(--cyan); text-decoration:underline;">JEE &amp; NEET Planner</a></p>
+      <p>Exporting an <code>.ics</code> file is great for a quick batch of chapters. When you study new topics every day for UPSC, JEE, NEET, or semester exams, the free <a href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcalculator_body">Reviso Android app</a> tracks overdue items automatically, shows subject mastery, builds daily streaks, and quizzes you with the AI Study Coach.</p>
+      <p>Next reads: <a href="spaced-repetition-guide.html">Spaced Repetition Guide</a> &bull; <a href="upsc-revision-tracker.html">UPSC Revision Strategy</a> &bull; <a href="jee-neet-revision-planner.html">JEE &amp; NEET Planner</a></p>
     </article>
   </main>
 
@@ -173,8 +173,8 @@
         }
         body.innerHTML = rows.map((r) => {
           const cells = intervals.map((n) => `<td>${fmt(addDays(r.date, n))}</td>`).join('');
-          const sub = r.subject ? ` <small style="color:var(--cyan);">(${escHtml(r.subject)})</small>` : '';
-          return `<tr><td><strong>${escHtml(r.topic)}</strong>${sub}</td>${cells}<td><button type="button" data-id="${r.id}" style="background:none;border:none;color:#f87171;cursor:pointer;font-weight:800;" aria-label="Remove topic">&times;</button></td></tr>`;
+          const sub = r.subject ? ` <small>(${escHtml(r.subject)})</small>` : '';
+          return `<tr><td><strong>${escHtml(r.topic)}</strong>${sub}</td>${cells}<td><button type="button" data-id="${r.id}" style="background:none;border:none;color:#dc2626;cursor:pointer;font-weight:800;" aria-label="Remove topic">&times;</button></td></tr>`;
         }).join('');
         body.querySelectorAll('button[data-id]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -258,5 +258,6 @@
       render();
     })();
   </script>
+  <script src="site.js?v=2" defer></script>
 </body>
 </html>
