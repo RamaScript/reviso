@@ -9,6 +9,7 @@
 - Blog (12 Guides): https://ramascript.com/reviso/blog/
 - Full AI Knowledge Base: https://ramascript.com/reviso/llms-full.txt
 - RSS Feed: https://ramascript.com/reviso/rss.xml
+- Support Email: ramascript.main@gmail.com
 
 ## Blog Index
 - [What Is Spaced Repetition? The Complete Student Guide (2026)](https://ramascript.com/reviso/blog/what-is-spaced-repetition.html): Spaced repetition is a proven learning technique where you review a topic at expanding time intervals—such as Day 1, Day 3, Day 7, Day 14, Day 30, and Day 60—right before you forget it, converting short-term reading into durable long-term memory.
