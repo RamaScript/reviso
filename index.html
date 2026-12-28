@@ -3,381 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reviso — Recall. Revise. Remember.</title>
-  <meta name="description" content="Reviso helps students remember what they study with simple topic tracking and spaced repetition revision reminders." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #060817;
-      --bg-2: #0b1024;
-      --card: rgba(255,255,255,.08);
-      --card-2: rgba(255,255,255,.12);
-      --text: #eef4ff;
-      --muted: #a8b3cf;
-      --blue: #246bff;
-      --purple: #8b35ff;
-      --cyan: #12d6b5;
-      --green: #34f5a1;
-      --border: rgba(255,255,255,.14);
-      --shadow: 0 30px 80px rgba(0,0,0,.45);
-      --radius: 28px;
-    }
+  <title>Reviso: Spaced Repetition &amp; Exam Revision Tracker App (1-3-7-14-30-60)</title>
+  <meta name="description" content="Reviso is a free, ad-free spaced repetition revision tracker for Android. Auto-schedule 1-3-7-14-30-60 day revision reminders, quiz yourself with the AI Study Coach, track subject mastery, and stay exam-ready for UPSC, JEE, NEET, SSC, GATE &amp; college." />
+  <meta name="keywords" content="spaced repetition app, revision tracker, exam revision planner, active recall app, 1-3-7-14-30-60 revision rule, forgetting curve, UPSC revision tracker, JEE NEET revision planner, daily study reminders, AI study coach" />
+  <meta name="author" content="RamaScript (Ramanand Kumar)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#1A3C8F" />
+  <meta name="google-play-app" content="app-id=com.ramascript.reviso" />
+  <link rel="canonical" href="https://ramascript.com/reviso/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/reviso-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(36,107,255,.35), transparent 35%),
-        radial-gradient(circle at 80% 10%, rgba(139,53,255,.35), transparent 32%),
-        radial-gradient(circle at 50% 80%, rgba(18,214,181,.15), transparent 35%),
-        var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-    }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reviso" />
+  <meta property="og:title" content="Reviso: Spaced Repetition &amp; Exam Revision Tracker" />
+  <meta property="og:description" content="Study once. Revise on time with automated 1-3-7-14-30-60 day spaced repetition reminders, AI Study Coach quizzes, and offline cloud sync. Rated 4.8★ on Google Play." />
+  <meta property="og:url" content="https://ramascript.com/reviso/" />
+  <meta property="og:image" content="https://ramascript.com/reviso/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Reviso spaced repetition revision tracker showing the 1-3-7-14-30-60 day schedule" />
 
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-    .noise {
-      position: fixed; inset: 0; pointer-events: none; opacity: .08; z-index: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    .orb { position: absolute; border-radius: 999px; filter: blur(30px); opacity: .65; pointer-events: none; }
-    .orb.one { width: 240px; height: 240px; background: var(--blue); top: 120px; left: -100px; animation: float 8s infinite ease-in-out; }
-    .orb.two { width: 180px; height: 180px; background: var(--purple); top: 420px; right: -80px; animation: float 10s infinite ease-in-out reverse; }
-    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-28px)} }
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reviso: Spaced Repetition &amp; Exam Revision Tracker" />
+  <meta name="twitter:description" content="Automated 1-3-7-14-30-60 day spaced repetition reminders, AI Study Coach quizzes, and daily streaks for UPSC, JEE, NEET &amp; students." />
+  <meta name="twitter:image" content="https://ramascript.com/reviso/assets/og-image.jpg" />
 
-    header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(18px);
-      background: rgba(6,8,23,.72);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: -.04em; font-size: 24px; }
-    .logo-mark {
-      width: 42px; height: 42px; border-radius: 14px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      box-shadow: 0 14px 36px rgba(36,107,255,.28);
-      position: relative; overflow: hidden;
-    }
-    .logo-mark::before { content: "R"; font-weight: 900; font-size: 25px; color: white; }
-    .logo-mark::after { content: ""; position: absolute; width: 20px; height: 4px; border-radius: 99px; background: var(--cyan); left: 5px; top: 14px; box-shadow: 0 8px 0 var(--cyan), 0 16px 0 var(--cyan); }
-    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-weight: 600; font-size: 14px; }
-    .nav-links a:hover { color: white; }
-    .nav-cta { padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid var(--border); color: white; }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 
-    .hero { position: relative; z-index: 1; padding: 84px 0 70px; }
-    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 46px; align-items: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px;
-      border: 1px solid var(--border); background: rgba(255,255,255,.07); border-radius: 999px;
-      color: #dbe6ff; font-weight: 700; font-size: 13px; margin-bottom: 24px;
-    }
-    .pulse { width: 9px; height: 9px; border-radius: 99px; background: var(--green); box-shadow: 0 0 0 7px rgba(52,245,161,.14); }
-    h1 { font-size: clamp(44px, 7vw, 86px); line-height: .96; letter-spacing: -.075em; font-weight: 900; margin-bottom: 24px; }
-    .grad { background: linear-gradient(135deg, #fff 8%, #cdd8ff 38%, #8d86ff 62%, #27e8c8 92%); -webkit-background-clip: text; color: transparent; }
-    .hero p { font-size: clamp(17px, 2vw, 21px); line-height: 1.7; color: var(--muted); max-width: 650px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 28px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 15px 22px; border-radius: 16px; font-weight: 800; border: 1px solid transparent;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--purple)); box-shadow: 0 18px 40px rgba(36,107,255,.32); }
-    .btn-secondary { background: rgba(255,255,255,.08); border-color: var(--border); color: #e8eeff; }
-    .trust { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 13px; font-weight: 700; }
-    .trust span { display: inline-flex; gap: 8px; align-items: center; }
-    .check { color: var(--cyan); }
-
-    .phone-wrap { position: relative; min-height: 620px; display: grid; place-items: center; }
-    .phone {
-      width: min(360px, 90vw); border-radius: 42px; padding: 14px;
-      background: linear-gradient(145deg, rgba(255,255,255,.35), rgba(255,255,255,.06));
-      border: 1px solid rgba(255,255,255,.25); box-shadow: var(--shadow);
-      transform: rotate(2deg);
-    }
-    .screen {
-      border-radius: 32px; overflow: hidden; background: #081027; min-height: 640px; padding: 24px;
-      border: 1px solid rgba(255,255,255,.12);
-    }
-    .screen-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
-    .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--green)); }
-    .mini { color: var(--muted); font-size: 13px; font-weight: 700; }
-    .screen h3 { font-size: 30px; letter-spacing: -.05em; margin-bottom: 6px; }
-    .due-card {
-      margin-top: 22px; padding: 20px; border-radius: 26px; background: linear-gradient(135deg, rgba(36,107,255,.95), rgba(139,53,255,.95));
-      box-shadow: 0 20px 50px rgba(36,107,255,.24);
-    }
-    .due-card .num { font-size: 58px; font-weight: 900; letter-spacing: -.07em; }
-    .due-card p { color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.5; }
-    .topic-list { display: grid; gap: 12px; margin-top: 20px; }
-    .topic {
-      display: flex; justify-content: space-between; gap: 12px; align-items: center;
-      padding: 15px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 20px;
-    }
-    .topic b { display: block; font-size: 14px; margin-bottom: 4px; }
-    .topic small { color: var(--muted); }
-    .tag { padding: 7px 9px; border-radius: 999px; background: rgba(18,214,181,.14); color: var(--cyan); font-size: 12px; font-weight: 800; white-space: nowrap; }
-    .floating-card {
-      position: absolute; width: 210px; padding: 16px; border-radius: 24px; background: rgba(255,255,255,.1); border: 1px solid var(--border); backdrop-filter: blur(20px); box-shadow: var(--shadow);
-    }
-    .floating-card.left { left: 0; top: 90px; animation: float 7s infinite ease-in-out; }
-    .floating-card.right { right: 0; bottom: 80px; animation: float 8s infinite ease-in-out reverse; }
-    .floating-card b { display: block; margin-bottom: 7px; }
-    .floating-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
-
-    section { position: relative; z-index: 1; padding: 86px 0; }
-    .section-head { text-align: center; max-width: 760px; margin: 0 auto 44px; }
-    .eyebrow { color: var(--cyan); font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 12px; }
-    h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.03; letter-spacing: -.065em; margin-bottom: 18px; }
-    .section-head p { color: var(--muted); font-size: 18px; line-height: 1.7; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .feature-card {
-      padding: 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); box-shadow: 0 18px 50px rgba(0,0,0,.18);
-      transition: transform .22s ease, background .22s ease;
-    }
-    .feature-card:hover { transform: translateY(-6px); background: var(--card-2); }
-    .icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(135deg, rgba(36,107,255,.22), rgba(139,53,255,.22)); margin-bottom: 18px; font-size: 24px; }
-    .feature-card h3 { font-size: 22px; letter-spacing: -.04em; margin-bottom: 10px; }
-    .feature-card p { color: var(--muted); line-height: 1.65; }
-
-    .timeline {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 30px;
-    }
-    .day {
-      padding: 20px 14px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid var(--border); text-align: center;
-    }
-    .day b { font-size: 24px; display: block; }
-    .day span { color: var(--muted); font-size: 13px; font-weight: 700; }
-    .day.hot { background: linear-gradient(135deg, rgba(36,107,255,.9), rgba(139,53,255,.9)); }
-
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
-    .big-card { padding: 36px; border-radius: 34px; background: rgba(255,255,255,.08); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; position: relative; }
-    .big-card::after { content:""; position:absolute; width:220px; height:220px; border-radius:999px; background:rgba(18,214,181,.16); right:-70px; bottom:-90px; filter: blur(12px); }
-    .big-card h3 { font-size: 34px; letter-spacing: -.05em; margin-bottom: 14px; position: relative; z-index: 1; }
-    .big-card p, .big-card li { color: var(--muted); line-height: 1.75; position: relative; z-index: 1; }
-    .big-card ul { list-style: none; display: grid; gap: 12px; margin-top: 20px; }
-    .big-card li::before { content: "✓"; color: var(--cyan); font-weight: 900; margin-right: 10px; }
-
-    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
-    .price-card {
-      padding: 30px; border-radius: 30px; background: rgba(255,255,255,.08); border: 1px solid var(--border); position: relative; overflow: hidden;
-    }
-    .price-card.featured { background: linear-gradient(145deg, rgba(36,107,255,.26), rgba(139,53,255,.24)); border-color: rgba(255,255,255,.28); transform: scale(1.03); }
-    .price-card h3 { font-size: 24px; margin-bottom: 12px; }
-    .price { font-size: 48px; font-weight: 900; letter-spacing: -.06em; margin: 14px 0; }
-    .price small { font-size: 15px; color: var(--muted); letter-spacing: 0; }
-    .price-card p { color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
-    .price-card ul { display: grid; gap: 12px; list-style: none; color: #dce6ff; }
-    .price-card li::before { content: "✓"; color: var(--green); margin-right: 10px; font-weight: 900; }
-
-    .cta-box { text-align: center; padding: 58px 28px; border-radius: 40px; background: linear-gradient(135deg, rgba(36,107,255,.85), rgba(139,53,255,.85)); box-shadow: var(--shadow); position: relative; overflow: hidden; }
-    .cta-box::before { content:""; position:absolute; inset:-2px; background: radial-gradient(circle at top left, rgba(255,255,255,.28), transparent 35%); }
-    .cta-box h2, .cta-box p, .cta-box .actions { position: relative; z-index: 1; }
-    .cta-box p { color: rgba(255,255,255,.82); max-width: 700px; margin: 0 auto; font-size: 18px; line-height: 1.7; }
-    .cta-box .actions { justify-content: center; }
-
-    footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,.1); color: var(--muted); position: relative; z-index: 1; }
-    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; }
-    .footer-links a:hover { color: white; }
-
-    .reveal { opacity: 0; transform: translateY(24px); animation: reveal .7s ease forwards; }
-    @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
-
-    @media (max-width: 900px) {
-      .hero-grid, .split, .pricing { grid-template-columns: 1fr; }
-      .grid-3 { grid-template-columns: 1fr 1fr; }
-      .timeline { grid-template-columns: repeat(3, 1fr); }
-      .phone-wrap { min-height: auto; margin-top: 30px; }
-      .floating-card { display: none; }
-      .nav-links { display: none; }
-      .price-card.featured { transform: none; }
-    }
-    @media (max-width: 560px) {
-      .container { width: min(100% - 28px, 1160px); }
-      .grid-3, .timeline { grid-template-columns: 1fr; }
-      .hero { padding-top: 52px; }
-      .screen { min-height: 560px; }
-      .actions .btn { width: 100%; }
-      .footer-grid { align-items: flex-start; }
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ramascript.com/reviso/#website",
+        "url": "https://ramascript.com/reviso/",
+        "name": "Reviso",
+        "description": "Spaced repetition revision tracker and free 1-3-7-14-30-60 study schedule calculator."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://ramascript.com/#organization",
+        "name": "RamaScript",
+        "url": "https://ramascript.com/",
+        "logo": "https://ramascript.com/reviso/assets/reviso-icon.png",
+        "sameAs": [
+          "https://play.google.com/store/apps/developer?id=RamaScript",
+          "https://github.com/RamaScript"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ramascript.com/reviso/#app",
+        "name": "Reviso: Exam Revision Tracker",
+        "operatingSystem": "Android 7.0+",
+        "applicationCategory": "EducationalApplication",
+        "description": "Spaced repetition revision tracker that automatically schedules 1-3-7-14-30-60 day revision reminders, daily due lists, AI Study Coach active recall quizzes, subject mastery tracking, streaks, and offline cloud sync.",
+        "url": "https://ramascript.com/reviso/",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.ramascript.reviso&referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dschema",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.ramascript.reviso",
+        "image": "https://ramascript.com/reviso/assets/reviso-icon.png",
+        "screenshot": "https://ramascript.com/reviso/assets/og-image.jpg",
+        "softwareVersion": "1.0.15",
+        "author": { "@id": "https://ramascript.com/#organization" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "ratingCount": "9",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "featureList": [
+          "Automated 1-3-7-14-30-60 day spaced repetition schedule",
+          "Customizable daily revision reminders with exact alarm support",
+          "AI Study Coach for active recall quizzes and mnemonics",
+          "Subject grouping, mastery progress bars, and calendar heatmap",
+          "Daily study streak and XP leaderboard with privacy controls",
+          "Offline-first SQLite database with optional Firebase cloud sync"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Use the 1-3-7-14-30-60 Spaced Repetition Rule with Reviso",
+        "description": "Turn any topic you study today into six scientifically spaced revision sessions.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Log what you studied today",
+            "text": "Open Reviso, enter the topic name, subject, and optional key notes."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Auto-generate 6 revision dates",
+            "text": "Reviso immediately creates review dates for Day 1, Day 3, Day 7, Day 14, Day 30, and Day 60."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Revise when reminded",
+            "text": "Get a daily notification listing due and overdue topics so you never miss a cycle."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Quiz with AI Study Coach",
+            "text": "Use active recall quizzes and mnemonics from Reviso AI Coach, then mark the topic complete to grow your streak."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the 1-3-7-14-30-60 spaced repetition rule?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 1-3-7-14-30-60 rule schedules six short revisions after you study a topic: on Day 1, Day 3, Day 7, Day 14, Day 30, and Day 60. Each review happens right before the Ebbinghaus forgetting curve causes memory decay, transferring the concept into long-term memory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Reviso free to use and does it show ads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Reviso is free for students with zero forced ads, zero paywalls, and zero locked core features. Ongoing cloud server costs are supported optionally by community contributions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which exams is Reviso best for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reviso is built for UPSC CSE, JEE Main & Advanced, NEET UG, SSC CGL, GATE, CAT, board exams, medical school, university semesters, and self-learners who need reliable revision tracking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Reviso work offline without internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Reviso uses an offline-first SQLite database so you can add topics, view today’s due queue, mark revisions complete, and receive local reminders with zero internet. Optional sign-in adds Firebase cloud backup and sync."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Reviso different from Anki or Notion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlike Anki, you do not have to build hundreds of flashcards before you start revising. Unlike heavy Notion templates, Reviso automatically computes your 1-3-7-14-30-60 schedule, sends daily notifications, and quizzes you with an integrated AI Study Coach."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use the Reviso AI Study Coach?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap the AI Coach button inside Reviso. Because it already knows your tracked topics and due revisions, you can ask it for active recall quiz questions, memory mnemonics, or simplified explanations of tough concepts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="noise"></div>
-  <div class="orb one"></div>
-  <div class="orb two"></div>
-
   <header>
-    <nav class="container">
-      <a class="brand" href="#"><span class="logo-mark"></span> Reviso</a>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="./">
+        <img src="assets/reviso-icon.png" alt="Reviso app logo" width="38" height="38" />
+        Reviso
+      </a>
       <div class="nav-links">
+        <a href="#calculator">Calculator</a>
         <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="privacy-policy.html">Privacy</a>
-        <a class="nav-cta" href="#download">Join Waitlist</a>
+        <a href="upsc-revision-tracker.html">UPSC</a>
+        <a href="jee-neet-revision-planner.html">JEE &amp; NEET</a>
+        <a href="spaced-repetition-guide.html">Guide</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dheader%26utm_campaign%3Dhero" target="_blank" rel="noopener">Get on Google Play</a>
       </div>
     </nav>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="reveal">
-          <div class="badge"><span class="pulse"></span> Spaced repetition made brutally simple</div>
+        <div>
+          <div class="badge"><span class="pulse"></span> 4.8★ on Google Play &bull; 500+ students revising daily</div>
           <h1>Recall. Revise. <span class="grad">Remember.</span></h1>
-          <p>Reviso helps students add what they studied today and automatically reminds them when to revise it using simple spaced repetition intervals. No overthinking. No messy notebooks. No forgetting quietly in the corner.</p>
+          <p class="lead">The simple <strong>spaced repetition revision tracker</strong> that turns every topic you study today into an automatic <strong>1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 day</strong> reminder schedule&mdash;complete with an <strong>AI Study Coach</strong> for active recall quizzes.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#download">Start with 100 free topics</a>
-            <a class="btn btn-secondary" href="#how">See how it works</a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dprimary_cta" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.31 0 .61.1.86.28l13.68 8.5c.71.44.93 1.37.49 2.08-.12.2-.29.37-.49.49l-13.68 8.5c-.71.44-1.64.22-2.08-.49-.18-.25-.28-.55-.28-.86z"/></svg>
+              Download on Google Play
+            </a>
+            <a class="btn btn-secondary" href="#calculator">Try Free Schedule Calculator</a>
           </div>
           <div class="trust">
-            <span><b class="check">✓</b> SQLite offline-first</span>
-            <span><b class="check">✓</b> Firebase cloud sync</span>
-            <span><b class="check">✓</b> Simple revision reminders</span>
+            <span><b class="check">&#10003;</b> Free &amp; zero ads</span>
+            <span><b class="check">&#10003;</b> Offline-first SQLite</span>
+            <span><b class="check">&#10003;</b> Optional cloud sync</span>
+            <span><b class="check">&#10003;</b> Android 7.0+</span>
           </div>
         </div>
 
-        <div class="phone-wrap reveal" style="animation-delay:.12s">
-          <div class="floating-card left">
-            <b>Next revision</b>
-            <p>Thermodynamics is due tomorrow. Reviso remembers so you don’t have to.</p>
-          </div>
+        <div class="phone-wrap" aria-label="Reviso Android app preview mockup">
           <div class="phone">
             <div class="screen">
               <div class="screen-top">
                 <div>
-                  <div class="mini">Today</div>
+                  <div class="mini">Today&rsquo;s Revision</div>
                   <h3>Review Queue</h3>
                 </div>
-                <div class="avatar"></div>
+                <span class="pill-streak">&#128293; 14d</span>
               </div>
               <div class="due-card">
-                <div class="num">12</div>
-                <p>topics due for revision today based on your study timeline.</p>
+                <div class="num">6</div>
+                <p>topics due today on your 1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 retention ladder.</p>
               </div>
               <div class="topic-list">
-                <div class="topic"><div><b>Fundamental Rights</b><small>Polity • Day 3</small></div><span class="tag">Due</span></div>
-                <div class="topic"><div><b>Trigonometry Basics</b><small>Math • Day 7</small></div><span class="tag">Due</span></div>
-                <div class="topic"><div><b>Photosynthesis</b><small>Biology • Day 14</small></div><span class="tag">Due</span></div>
-                <div class="topic"><div><b>Arrays in C++</b><small>Programming • Day 1</small></div><span class="tag">New</span></div>
+                <div class="topic"><div><b>Fundamental Rights</b><small>Polity &bull; Day 3</small></div><span class="tag">Due</span></div>
+                <div class="topic"><div><b>Organic Mechanisms</b><small>Chemistry &bull; Day 7</small></div><span class="tag">Due</span></div>
+                <div class="topic"><div><b>NCERT Photosynthesis</b><small>Biology &bull; Day 14</small></div><span class="tag">Due</span></div>
+                <div class="topic"><div><b>AI Study Coach Quiz</b><small>Active recall &bull; 5 Qs</small></div><span class="tag ai">Quiz</span></div>
               </div>
             </div>
           </div>
-          <div class="floating-card right">
-            <b>Zero friction</b>
-            <p>Add a topic in seconds. Reviso handles the revision calendar.</p>
-          </div>
         </div>
       </div>
     </section>
 
-    <section id="features">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Core Features</div>
-          <h2>Built for students who study today and forget next week.</h2>
-          <p>Reviso keeps the MVP sharp: add topics, generate revision dates, remind the user, track completion, and sync safely.</p>
-        </div>
-        <div class="grid-3">
-          <div class="feature-card"><div class="icon">✍️</div><h3>Add Topics Fast</h3><p>Add topic name, subject, study date, and optional notes without turning studying into data entry punishment.</p></div>
-          <div class="feature-card"><div class="icon">🧠</div><h3>Spaced Repetition</h3><p>Automatic revision schedule for Day 1, Day 3, Day 7, Day 14, Day 30, and Day 60.</p></div>
-          <div class="feature-card"><div class="icon">🔔</div><h3>Smart Reminders</h3><p>Daily notifications tell students exactly what needs revision today and what is overdue.</p></div>
-          <div class="feature-card"><div class="icon">📚</div><h3>Subject Grouping</h3><p>Organize topics by subjects like Math, Polity, Biology, DSA, History, or custom groups.</p></div>
-          <div class="feature-card"><div class="icon">✅</div><h3>Mark Revised</h3><p>Students can mark topics as revised, skipped, or missed so the app keeps revision history clean.</p></div>
-          <div class="feature-card"><div class="icon">☁️</div><h3>Offline + Sync</h3><p>SQLite keeps the app fast offline, while Firebase backs up and syncs data across devices.</p></div>
-        </div>
-      </div>
-    </section>
-
+    <!-- 1-3-7-14-30-60 Timeline -->
     <section id="how">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">How It Works</div>
-          <h2>One topic becomes a revision timeline automatically.</h2>
-          <p>User studies. User adds topic. Reviso builds the schedule. That is the whole magic trick.</p>
+          <div class="eyebrow">The 1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 Rule</div>
+          <h2>Study once. Reviso schedules all 6 revisions automatically.</h2>
+          <p>Log the chapter or concept you studied today. Reviso calculates every scientifically timed review date so knowledge locks into long-term memory before exams.</p>
         </div>
-        <div class="timeline">
-          <div class="day hot"><b>Today</b><span>Topic added</span></div>
-          <div class="day"><b>D+1</b><span>Quick revision</span></div>
-          <div class="day"><b>D+3</b><span>Recall boost</span></div>
-          <div class="day"><b>D+7</b><span>Weekly lock</span></div>
-          <div class="day"><b>D+14</b><span>Memory check</span></div>
-          <div class="day"><b>D+30</b><span>Long-term review</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container split">
-        <div class="big-card">
-          <h3>Designed for real student behavior.</h3>
-          <p>Students do not need another complicated productivity app. They need a tiny system that quietly saves them from forgetting.</p>
-          <ul>
-            <li>Home dashboard with today’s due topics</li>
-            <li>Overdue topics separated clearly</li>
-            <li>Upcoming revision calendar</li>
-            <li>Simple topic history and completion tracking</li>
-          </ul>
-        </div>
-        <div class="big-card">
-          <h3>Clean tech foundation.</h3>
-          <p>Reviso is built to be fast first and cloud-connected second. The app should not become slow just because the internet is having a bad day.</p>
-          <ul>
-            <li>SQLite for local database and offline usage</li>
-            <li>Firebase Auth for user accounts</li>
-            <li>Firestore for backup and sync</li>
-            <li>Local notifications for revision reminders</li>
-          </ul>
+        <div class="timeline" role="list">
+          <div class="day hot" role="listitem"><b>Day 0</b><span>Topic logged</span></div>
+          <div class="day" role="listitem"><b>Day 1</b><span>Quick recall</span></div>
+          <div class="day" role="listitem"><b>Day 3</b><span>Memory lock</span></div>
+          <div class="day" role="listitem"><b>Day 7</b><span>Weekly check</span></div>
+          <div class="day" role="listitem"><b>Day 14</b><span>Retention boost</span></div>
+          <div class="day" role="listitem"><b>Day 30</b><span>Monthly review</span></div>
+          <div class="day" role="listitem"><b>Day 60</b><span>Exam-ready</span></div>
         </div>
       </div>
     </section>
 
-    <section id="pricing">
+    <!-- Interactive Calculator -->
+    <section id="calculator">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">Pricing</div>
-          <h2>Free enough to start. Paid only when users actually need more.</h2>
-          <p>No feature punishment. The limit is topic capacity, not learning power.</p>
+          <div class="eyebrow">Free Online Tool</div>
+          <h2>Spaced Repetition Revision Schedule Calculator</h2>
+          <p>Enter any topic and study date to generate your exact 1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 revision timetable&mdash;then copy it or export it to your calendar (.ics) in one click.</p>
         </div>
-        <div class="pricing">
-          <div class="price-card">
-            <h3>Free</h3>
-            <div class="price">₹0</div>
-            <p>Perfect for new students and casual revision tracking.</p>
-            <ul><li>100 topics free</li><li>Spaced repetition reminders</li><li>Subject grouping</li><li>Offline access</li></ul>
+        <div class="calc-box">
+          <form class="calc-form" id="calcForm">
+            <div class="field">
+              <label for="topicInput">Topic or Chapter</label>
+              <input id="topicInput" type="text" value="Fundamental Rights (Articles 12–35)" placeholder="e.g. Thermodynamics, Modern History" required />
+            </div>
+            <div class="field">
+              <label for="subjectInput">Subject</label>
+              <input id="subjectInput" type="text" value="Polity" placeholder="e.g. Physics, Biology, DSA" />
+            </div>
+            <div class="field">
+              <label for="dateInput">Study Date</label>
+              <input id="dateInput" type="date" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Calculate</button>
+          </form>
+          <div class="calc-results" id="calcResults" aria-live="polite"></div>
+          <div class="calc-actions">
+            <button type="button" class="btn btn-secondary" id="copyPlanBtn">Copy Timetable</button>
+            <button type="button" class="btn btn-secondary" id="downloadIcsBtn">Export .ics Calendar</button>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcalculator%26utm_campaign%3Dhome_calc" target="_blank" rel="noopener">Auto-Remind in Reviso App</a>
+            <span class="calc-msg" id="calcMsg" role="status"></span>
           </div>
-          <div class="price-card featured">
-            <h3>Wallet Pack</h3>
-            <div class="price">₹100 <small>/ 100 topics</small></div>
-            <p>Buy topic capacity when needed. Simple and student-friendly.</p>
-            <ul><li>Add +100 topics</li><li>No subscription pressure</li><li>Lifetime topic capacity</li><li>Best for exam batches</li></ul>
-          </div>
-          <div class="price-card">
-            <h3>Unlimited</h3>
-            <div class="price">₹49 <small>/ month</small></div>
-            <p>For serious students who want unlimited tracking.</p>
-            <ul><li>Unlimited topics</li><li>Cloud backup</li><li>Multi-device sync</li><li>Best for power users</li></ul>
+          <p style="margin-top:14px; font-size:13.5px; color:var(--muted);">Need to plan multiple chapters? Open the <a href="revision-calculator.html" style="color:var(--cyan); text-decoration:underline;">full multi-topic revision timetable generator</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Forgetting Curve -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Backed by Memory Science</div>
+          <h2>Beat the Ebbinghaus Forgetting Curve</h2>
+          <p>Without revision, students forget most new details within days. Reviewing on Days 1, 3, 7, 14, 30, and 60 flattens the curve with a fraction of the study hours.</p>
+        </div>
+        <div class="curve-card">
+          <svg viewBox="0 0 880 280" width="100%" role="img" aria-label="Chart comparing rapid memory loss without revision versus sustained retention with 1-3-7-14-30-60 spaced repetition">
+            <defs>
+              <linearGradient id="areaGreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+              <line x1="60" y1="40" x2="850" y2="40"/>
+              <line x1="60" y1="95" x2="850" y2="95"/>
+              <line x1="60" y1="150" x2="850" y2="150"/>
+              <line x1="60" y1="205" x2="850" y2="205"/>
+              <line x1="60" y1="235" x2="850" y2="235"/>
+            </g>
+            <!-- Y labels -->
+            <g fill="#94A3B8" font-size="12" font-family="Inter, sans-serif">
+              <text x="12" y="44">100%</text>
+              <text x="18" y="99">70%</text>
+              <text x="18" y="154">45%</text>
+              <text x="18" y="209">20%</text>
+            </g>
+            <!-- X labels -->
+            <g fill="#94A3B8" font-size="12" font-weight="700" font-family="Inter, sans-serif" text-anchor="middle">
+              <text x="60" y="262">Day 0</text>
+              <text x="165" y="262">Day 1</text>
+              <text x="295" y="262">Day 3</text>
+              <text x="435" y="262">Day 7</text>
+              <text x="580" y="262">Day 14</text>
+              <text x="720" y="262">Day 30</text>
+              <text x="840" y="262">Day 60</text>
+            </g>
+            <!-- Without revision (red dashed) -->
+            <path d="M 60 40 Q 120 155, 220 185 T 500 218 T 840 228" fill="none" stroke="#F87171" stroke-width="3" stroke-dasharray="8 6"/>
+            <!-- With Reviso spaced repetition -->
+            <path d="M 60 40 Q 110 105, 165 120 L 165 40 Q 225 90, 295 104 L 295 40 Q 360 76, 435 88 L 435 40 Q 505 68, 580 78 L 580 40 Q 650 62, 720 69 L 720 40 Q 785 56, 840 62 L 840 235 L 60 235 Z" fill="url(#areaGreen)"/>
+            <path d="M 60 40 Q 110 105, 165 120 L 165 40 Q 225 90, 295 104 L 295 40 Q 360 76, 435 88 L 435 40 Q 505 68, 580 78 L 580 40 Q 650 62, 720 69 L 720 40 Q 785 56, 840 62" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Review dots -->
+            <g fill="#FFFFFF" stroke="#2DD4BF" stroke-width="3">
+              <circle cx="165" cy="40" r="5"/>
+              <circle cx="295" cy="40" r="5"/>
+              <circle cx="435" cy="40" r="5"/>
+              <circle cx="580" cy="40" r="5"/>
+              <circle cx="720" cy="40" r="5"/>
+              <circle cx="840" cy="62" r="5"/>
+            </g>
+          </svg>
+          <div class="curve-legend">
+            <span><i class="dot" style="background:#2DD4BF"></i> With Reviso (1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 spaced reviews)</span>
+            <span><i class="dot" style="background:#F87171"></i> Without scheduled revision (rapid decay)</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Core Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Built for Real Exam Prep</div>
+          <h2>Everything you need to remember more&mdash;nothing that wastes time.</h2>
+          <p>Designed to be calmer than bloated note apps and faster than making hundreds of manual flashcards.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">&#128197;</div>
+            <h3>Auto Spaced Repetition</h3>
+            <p>Add a topic name, subject, and optional notes in seconds. Reviso builds all 6 revision dates (1, 3, 7, 14, 30, 60 days) automatically.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">&#129302;</div>
+            <h3>AI Study Coach</h3>
+            <p>Context-aware mentor that knows your tracked topics and due queue&mdash;ask for active recall quizzes, clever mnemonics, or concept breakdowns.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">&#128276;</div>
+            <h3>Smart Daily Reminders</h3>
+            <p>Set multiple daily reminder times with exact alarm support and reboot recovery so due and overdue topics never slip silently.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">&#128202;</div>
+            <h3>Subject Mastery &amp; Heatmap</h3>
+            <p>Group topics by subject, monitor completion percentages, and view your entire monthly revision consistency at a glance.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">&#128293;</div>
+            <h3>Streaks &amp; XP Leaderboard</h3>
+            <p>Stay consistent with anti-fake daily streaks, capped daily XP, and privacy controls in the Reviso Community.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">&#9729;&#65039;</div>
+            <h3>Offline-First + Cloud Sync</h3>
+            <p>SQLite keeps Reviso instant offline with zero internet required. Sign in optionally for automatic Firebase cloud backup across devices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Guides Hub (Internal SEO Linking) -->
+    <section id="guides">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Exam Playbooks &amp; Guides</div>
+          <h2>Tailored revision strategies for serious learners</h2>
+          <p>Explore practical guides on applying spaced repetition and active recall to high-stakes syllabi.</p>
+        </div>
+        <div class="grid-2">
+          <a class="guide-card" href="upsc-revision-tracker.html">
+            <div>
+              <div class="pill">Competitive Exams</div>
+              <h3>UPSC CSE Revision Tracker: Laxmikanth, Spectrum &amp; Current Affairs</h3>
+              <p>How to finish 3&ndash;4 complete Prelims and Mains revision cycles without forgetting static facts or drowning in monthly magazines.</p>
+            </div>
+            <span class="more">Read UPSC guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="jee-neet-revision-planner.html">
+            <div>
+              <div class="pill">Engineering &amp; Medical</div>
+              <h3>JEE &amp; NEET Revision Planner: Formulas, Organic Chemistry &amp; NCERT Bio</h3>
+              <p>Structure Physics formula recall, named reactions, and line-by-line NCERT Biology reviews on an automated 60-day schedule.</p>
+            </div>
+            <span class="more">Read JEE &amp; NEET guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="spaced-repetition-guide.html">
+            <div>
+              <div class="pill">Learning Science</div>
+              <h3>What Is Spaced Repetition &amp; Why the 1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 Rule Works</h3>
+              <p>A complete student guide to the Ebbinghaus forgetting curve, spacing intervals, and catching up when you miss a revision day.</p>
+            </div>
+            <span class="more">Read full guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="active-recall-vs-rereading.html">
+            <div>
+              <div class="pill">Study Technique</div>
+              <h3>Active Recall vs Passive Rereading (With AI Quiz Prompts)</h3>
+              <p>Why highlighting textbooks fails in the exam hall&mdash;and how combining spaced repetition with Reviso AI Coach quizzes multiplies retention.</p>
+            </div>
+            <span class="more">Read comparison &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Promise (replaces outdated waitlist pricing) -->
+    <section id="free">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card" style="padding:36px;">
+            <div class="eyebrow">100% Free for Students</div>
+            <h2 style="font-size:clamp(28px,3.6vw,40px);">Zero ads. Zero paywalls. Zero locked features.</h2>
+            <p style="margin-top:12px;">Reviso was built by <strong>Ramanand Kumar (RamaScript)</strong> with one conviction: no student&rsquo;s preparation should ever pause because of subscription fees. Unlimited topics, spaced repetition reminders, cloud backup, streaks, and AI Study Coach are all available free.</p>
+          </div>
+          <div class="card" style="padding:36px;">
+            <div class="eyebrow">Community Backed</div>
+            <h2 style="font-size:clamp(28px,3.6vw,40px);">Rated 4.8&#9733; by real learners</h2>
+            <p style="margin-top:12px; color:#eef4ff;">&ldquo;Best app for reminding and does not contain any ads or premium. Every student should have this for revision.&rdquo; &mdash; <strong>Steeven Biju</strong></p>
+            <p style="margin-top:10px; color:#eef4ff;">&ldquo;Awesome app for aspiring students.&rdquo; &mdash; <strong>Sam</strong></p>
+            <p style="margin-top:14px; font-size:13.5px;">Have a feature request? Chat directly with the developer inside the app&mdash;recent updates like Reset All Data were shipped directly from student reviews.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is the 1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 spaced repetition rule?</summary>
+            <p>After studying a topic once, you revise it six times at expanding gaps: Day 1, Day 3, Day 7, Day 14, Day 30, and Day 60. Each short review catches the memory right before you forget it, strengthening long-term exam recall.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Reviso free to use and does it show ads?</summary>
+            <p>Yes. Reviso is free for students with zero forced ads, zero paywalls, and zero locked core features. Ongoing cloud server costs are supported optionally by community contributions.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which exams is Reviso best for?</summary>
+            <p>Reviso works for any heavy syllabus: UPSC CSE, JEE Main &amp; Advanced, NEET UG, SSC CGL, GATE, CAT, board exams, medical school, university semesters, programming/DSA prep, and self-learners.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Reviso work offline without internet?</summary>
+            <p>Yes. Topics, schedules, and revision history are stored locally in SQLite so the app works completely offline. Signing in with Google or email adds optional Firebase cloud backup and multi-device sync.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is Reviso different from Anki or Notion?</summary>
+            <p>Unlike Anki, you don&rsquo;t need hours of flashcard formatting before you can start. Unlike manual Notion templates, Reviso automatically builds your 1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 schedule, fires daily notifications, tracks streaks, and quizzes you via the built-in AI Study Coach.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I use the Reviso AI Study Coach?</summary>
+            <p>Open the AI Coach floating button inside the app. Because it understands your tracked topics and today&rsquo;s due revisions, you can ask for active recall quizzes, memory mnemonics, or concise breakdowns.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
     <section id="download">
       <div class="container">
         <div class="cta-box">
-          <h2>Study once. Revise on time. Forget less.</h2>
-          <p>Reviso is being built for students who want a simple revision system without fake motivation drama. Add topics. Get reminders. Stay consistent.</p>
+          <h2>Study once. Revise on time. Remember better.</h2>
+          <p>Download Reviso on Android and turn today&rsquo;s study session into an automatic 60-day memory system.</p>
           <div class="actions">
-            <a class="btn btn-secondary" href="mailto:hello@reviso.app?subject=Reviso%20Waitlist">Join Waitlist</a>
-            <a class="btn btn-secondary" href="privacy-policy.html">Read Privacy Policy</a>
+            <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter_cta%26utm_campaign%3Ddownload" target="_blank" rel="noopener">Get Reviso on Google Play</a>
+            <a class="btn btn-secondary" href="revision-calculator.html">Open Revision Calculator</a>
           </div>
         </div>
       </div>
@@ -385,18 +526,138 @@
   </main>
 
   <footer>
-    <div class="container footer-grid">
-      <div class="brand"><span class="logo-mark"></span> Reviso</div>
-      <div>© <span id="year"></span> Reviso. Recall. Revise. Remember.</div>
-      <div class="footer-links">
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-and-conditions.html">Terms</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="./" style="margin-bottom:10px;">
+            <img src="assets/reviso-icon.png" alt="Reviso logo" width="32" height="32" />
+            Reviso
+          </a>
+          <p style="font-size:14px; max-width:300px;">Automated 1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 spaced repetition reminders &amp; AI Study Coach. Built by RamaScript in India.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Tools &amp; App</h4>
+          <a href="revision-calculator.html">Revision Calculator</a>
+          <a href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter" target="_blank" rel="noopener">Google Play Store</a>
+          <a href="https://play.google.com/store/apps/developer?id=RamaScript" target="_blank" rel="noopener">More Apps by RamaScript</a>
+        </div>
+        <div class="footer-col">
+          <h4>Exam Guides</h4>
+          <a href="upsc-revision-tracker.html">UPSC Revision Tracker</a>
+          <a href="jee-neet-revision-planner.html">JEE &amp; NEET Planner</a>
+          <a href="spaced-repetition-guide.html">Spaced Repetition Guide</a>
+          <a href="active-recall-vs-rereading.html">Active Recall vs Rereading</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+          <a href="https://ramascript.com/" target="_blank" rel="noopener">ramascript.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Reviso by RamaScript. Recall. Revise. Remember.</span>
+        <span>Android 7.0+ &bull; Free &bull; Zero Ads</span>
       </div>
     </div>
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function () {
+      const intervals = [1, 3, 7, 14, 30, 60];
+      const labels = ['Quick Recall', 'Memory Lock', 'Weekly Check', 'Deep Boost', 'Monthly', 'Exam Ready'];
+      const dateInput = document.getElementById('dateInput');
+      const topicInput = document.getElementById('topicInput');
+      const subjectInput = document.getElementById('subjectInput');
+      const resultsEl = document.getElementById('calcResults');
+      const msgEl = document.getElementById('calcMsg');
+
+      const today = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      dateInput.value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+      function buildDates() {
+        const parts = (dateInput.value || '').split('-').map(Number);
+        const base = parts.length === 3 ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+        return intervals.map((offset, i) => {
+          const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
+          return { offset, label: labels[i], date: d };
+        });
+      }
+
+      const fmtShort = (d) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const fmtDow = (d) => d.toLocaleDateString('en-IN', { weekday: 'short', year: 'numeric' });
+      const fmtIcs = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+
+      function render() {
+        const items = buildDates();
+        resultsEl.innerHTML = items.map((item) => `
+          <div class="calc-step">
+            <div class="lbl">Day ${item.offset} &bull; ${item.label}</div>
+            <div class="dt">${fmtShort(item.date)}</div>
+            <div class="dow">${fmtDow(item.date)}</div>
+          </div>
+        `).join('');
+        msgEl.textContent = '';
+      }
+
+      document.getElementById('calcForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        render();
+      });
+      dateInput.addEventListener('change', render);
+
+      document.getElementById('copyPlanBtn').addEventListener('click', async () => {
+        const topic = topicInput.value.trim() || 'Study Topic';
+        const subj = subjectInput.value.trim();
+        const header = subj ? `${topic} (${subj})` : topic;
+        const lines = [
+          `Reviso 1-3-7-14-30-60 Revision Plan: ${header}`,
+          ...buildDates().map((i) => `• Day ${i.offset}: ${fmtShort(i.date)} (${fmtDow(i.date)})`),
+          '',
+          'Auto-remind on Android: https://play.google.com/store/apps/details?id=com.ramascript.reviso'
+        ];
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          msgEl.textContent = 'Copied to clipboard!';
+        } catch (_) {
+          msgEl.textContent = 'Copy failed — select dates manually.';
+        }
+      });
+
+      document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+        const topic = topicInput.value.trim() || 'Study Topic';
+        const subj = subjectInput.value.trim();
+        const prefix = subj ? `[${subj}] ` : '';
+        const esc = (s) => s.replace(/[,;\\]/g, '\\$&');
+        const events = buildDates().map((i) => {
+          const start = fmtIcs(i.date);
+          const next = new Date(i.date.getFullYear(), i.date.getMonth(), i.date.getDate() + 1);
+          return [
+            'BEGIN:VEVENT',
+            `UID:reviso-${start}-${i.offset}@ramascript.com`,
+            `DTSTART;VALUE=DATE:${start}`,
+            `DTEND;VALUE=DATE:${fmtIcs(next)}`,
+            `SUMMARY:${esc(`Revise (D+${i.offset}): ${prefix}${topic}`)}`,
+            `DESCRIPTION:${esc('Scheduled with Reviso spaced repetition (1-3-7-14-30-60). App: https://play.google.com/store/apps/details?id=com.ramascript.reviso')}`,
+            'END:VEVENT'
+          ].join('\r\n');
+        });
+        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RamaScript//Reviso//EN', ...events, 'END:VCALENDAR'].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'reviso-revision-schedule.ics';
+        a.click();
+        URL.revokeObjectURL(url);
+        msgEl.textContent = 'Calendar file downloaded!';
+      });
+
+      render();
+    })();
   </script>
 </body>
 </html>

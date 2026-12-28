@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Spaced Repetition Revision Timetable Calculator (1-3-7-14-30-60) | Reviso</title>
+  <meta name="description" content="Plan multiple chapters with our free 1-3-7-14-30-60 spaced repetition revision schedule calculator. Generate exact review dates, copy for WhatsApp, or export an .ics calendar file for Google Calendar &amp; Apple Calendar." />
+  <meta name="keywords" content="spaced repetition calculator, revision timetable generator, 1-3-7-14-30-60 calculator, study schedule generator, revision date calculator, UPSC revision calendar, NEET revision timetable" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1A3C8F" />
+  <link rel="canonical" href="https://ramascript.com/reviso/revision-calculator.html" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Spaced Repetition Revision Timetable Calculator" />
+  <meta property="og:description" content="Generate exact 1-3-7-14-30-60 day revision dates for multiple topics and export directly to your calendar." />
+  <meta property="og:url" content="https://ramascript.com/reviso/revision-calculator.html" />
+  <meta property="og:image" content="https://ramascript.com/reviso/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Reviso Spaced Repetition Revision Schedule Calculator",
+        "url": "https://ramascript.com/reviso/revision-calculator.html",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "description": "Free multi-topic 1-3-7-14-30-60 spaced repetition revision schedule calculator with .ics calendar export.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Reviso", "item": "https://ramascript.com/reviso/" },
+          { "@type": "ListItem", "position": 2, "name": "Revision Calculator", "item": "https://ramascript.com/reviso/revision-calculator.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="./"><img src="assets/reviso-icon.png" alt="Reviso app logo" width="38" height="38" />Reviso</a>
+      <div class="nav-links">
+        <a href="./">Home</a>
+        <a href="revision-calculator.html" aria-current="page">Calculator</a>
+        <a href="upsc-revision-tracker.html">UPSC</a>
+        <a href="jee-neet-revision-planner.html">JEE &amp; NEET</a>
+        <a href="spaced-repetition-guide.html">Guide</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcalculator_nav" target="_blank" rel="noopener">Get on Google Play</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="article-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Reviso</a> / <span>Revision Calculator</span></nav>
+      <div class="eyebrow">Free Multi-Topic Planner</div>
+      <h1 style="font-size:clamp(34px,5vw,56px);">1&ndash;3&ndash;7&ndash;14&ndash;30&ndash;60 Revision <span class="grad">Timetable Calculator</span></h1>
+      <p class="lead">Add every chapter you studied this week. Instantly see your full chronological revision calendar, copy it for your study group, or export an <code>.ics</code> file for Google Calendar.</p>
+    </section>
+
+    <div class="calc-box">
+      <form class="calc-form" id="multiForm">
+        <div class="field">
+          <label for="mTopic">Topic / Chapter</label>
+          <input id="mTopic" type="text" placeholder="e.g. Directive Principles (DPSP)" required />
+        </div>
+        <div class="field">
+          <label for="mSubject">Subject</label>
+          <input id="mSubject" type="text" placeholder="e.g. Polity, Physics, Bio" />
+        </div>
+        <div class="field">
+          <label for="mDate">Study Date</label>
+          <input id="mDate" type="date" required />
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add Topic</button>
+      </form>
+
+      <div id="multiTableWrap" class="article-card" style="margin:12px 0 0; padding:18px; overflow-x:auto;">
+        <table id="multiTable">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>D+1</th>
+              <th>D+3</th>
+              <th>D+7</th>
+              <th>D+14</th>
+              <th>D+30</th>
+              <th>D+60</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="multiBody"></tbody>
+        </table>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn btn-secondary" id="mCopyBtn">Copy Full Timetable</button>
+        <button type="button" class="btn btn-secondary" id="mIcsBtn">Export All (.ics)</button>
+        <button type="button" class="btn btn-secondary" id="mClearBtn">Clear List</button>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcalculator_tool%26utm_campaign%3Dmulti_calc" target="_blank" rel="noopener">Get Auto Reminders on Android</a>
+        <span class="calc-msg" id="mMsg" role="status"></span>
+      </div>
+    </div>
+
+    <article class="article-card">
+      <h2>Why use a spaced repetition calculator instead of manual diaries?</h2>
+      <p>Writing revision dates by hand works for 3 chapters&mdash;then breaks down completely around chapter 20. By tracking <strong>Day 1, Day 3, Day 7, Day 14, Day 30, and Day 60</strong> automatically, you eliminate scheduling stress and spend every minute actually recalling concepts.</p>
+      <h2>How to upgrade from this calculator to daily reminders</h2>
+      <p>Exporting an <code>.ics</code> file is great for a quick batch of chapters. When you study new topics every day for UPSC, JEE, NEET, or semester exams, the free <a href="https://play.google.com/store/apps/details?id=com.ramascript.reviso&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcalculator_body" style="color:var(--cyan); text-decoration:underline;">Reviso Android app</a> tracks overdue items automatically, shows subject mastery, builds daily streaks, and quizzes you with the AI Study Coach.</p>
+      <p>Next reads: <a href="spaced-repetition-guide.html" style="color:var(--cyan); text-decoration:underline;">Spaced Repetition Guide</a> &bull; <a href="upsc-revision-tracker.html" style="color:var(--cyan); text-decoration:underline;">UPSC Revision Strategy</a> &bull; <a href="jee-neet-revision-planner.html" style="color:var(--cyan); text-decoration:underline;">JEE &amp; NEET Planner</a></p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Reviso by RamaScript.</span>
+        <span><a href="./">Home</a> &bull; <a href="privacy-policy.html">Privacy</a> &bull; <a href="terms-and-conditions.html">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      const intervals = [1, 3, 7, 14, 30, 60];
+      const pad = (n) => String(n).padStart(2, '0');
+      const today = new Date();
+      const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+      const dateInput = document.getElementById('mDate');
+      dateInput.value = todayStr;
+
+      const STORAGE_KEY = 'reviso_calc_topics_v1';
+      let rows = [];
+      try { rows = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { rows = []; }
+      if (!rows.length) {
+        rows = [
+          { id: 1, topic: 'Fundamental Rights', subject: 'Polity', date: todayStr },
+          { id: 2, topic: 'Organic Reaction Mechanisms', subject: 'Chemistry', date: todayStr }
+        ];
+      }
+
+      const body = document.getElementById('multiBody');
+      const msg = document.getElementById('mMsg');
+
+      const parseDate = (s) => {
+        const [y, m, d] = s.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      };
+      const addDays = (s, n) => {
+        const b = parseDate(s);
+        return new Date(b.getFullYear(), b.getMonth(), b.getDate() + n);
+      };
+      const fmt = (d) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const fmtIcs = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+      const escHtml = (s) => s.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const persist = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows)); } catch (_) {} };
+
+      function render() {
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px;">Add a topic above to generate revision dates.</td></tr>';
+          return;
+        }
+        body.innerHTML = rows.map((r) => {
+          const cells = intervals.map((n) => `<td>${fmt(addDays(r.date, n))}</td>`).join('');
+          const sub = r.subject ? ` <small style="color:var(--cyan);">(${escHtml(r.subject)})</small>` : '';
+          return `<tr><td><strong>${escHtml(r.topic)}</strong>${sub}</td>${cells}<td><button type="button" data-id="${r.id}" style="background:none;border:none;color:#f87171;cursor:pointer;font-weight:800;" aria-label="Remove topic">&times;</button></td></tr>`;
+        }).join('');
+        body.querySelectorAll('button[data-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            rows = rows.filter((x) => String(x.id) !== btn.dataset.id);
+            persist();
+            render();
+          });
+        });
+      }
+
+      document.getElementById('multiForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('mTopic').value.trim();
+        if (!topic) return;
+        rows.push({
+          id: Date.now(),
+          topic,
+          subject: document.getElementById('mSubject').value.trim(),
+          date: dateInput.value || todayStr
+        });
+        document.getElementById('mTopic').value = '';
+        persist();
+        render();
+        msg.textContent = 'Added!';
+      });
+
+      document.getElementById('mClearBtn').addEventListener('click', () => {
+        rows = [];
+        persist();
+        render();
+        msg.textContent = 'Cleared.';
+      });
+
+      document.getElementById('mCopyBtn').addEventListener('click', async () => {
+        if (!rows.length) return;
+        const lines = ['Reviso 1-3-7-14-30-60 Revision Timetable', ''];
+        rows.forEach((r) => {
+          const name = r.subject ? `${r.topic} (${r.subject})` : r.topic;
+          lines.push(`• ${name}: ${intervals.map((n) => `D+${n} ${fmt(addDays(r.date, n))}`).join(' | ')}`);
+        });
+        lines.push('', 'Auto-remind on Android: https://play.google.com/store/apps/details?id=com.ramascript.reviso');
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          msg.textContent = 'Copied full timetable!';
+        } catch (_) {
+          msg.textContent = 'Unable to copy automatically.';
+        }
+      });
+
+      document.getElementById('mIcsBtn').addEventListener('click', () => {
+        if (!rows.length) return;
+        const esc = (s) => s.replace(/[,;\\]/g, '\\$&');
+        const events = [];
+        rows.forEach((r) => {
+          const label = r.subject ? `[${r.subject}] ${r.topic}` : r.topic;
+          intervals.forEach((n) => {
+            const d = addDays(r.date, n);
+            const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+            events.push([
+              'BEGIN:VEVENT',
+              `UID:reviso-${r.id}-${n}@ramascript.com`,
+              `DTSTART;VALUE=DATE:${fmtIcs(d)}`,
+              `DTEND;VALUE=DATE:${fmtIcs(next)}`,
+              `SUMMARY:${esc(`Revise (D+${n}): ${label}`)}`,
+              `DESCRIPTION:${esc('Scheduled with Reviso spaced repetition (1-3-7-14-30-60). https://play.google.com/store/apps/details?id=com.ramascript.reviso')}`,
+              'END:VEVENT'
+            ].join('\r\n'));
+          });
+        });
+        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RamaScript//Reviso//EN', ...events, 'END:VCALENDAR'].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'reviso-multi-topic-schedule.ics';
+        a.click();
+        URL.revokeObjectURL(url);
+        msg.textContent = `Exported ${events.length} revision reminders!`;
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
