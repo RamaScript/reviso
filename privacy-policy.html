@@ -38,13 +38,14 @@
     </section>
 
     <article class="article-card">
-      <p><strong>Last updated:</strong> 28 December 2026</p>
+      <p><strong>Last updated:</strong> 30 December 2026</p>
 
       <h2>1. Information We Collect</h2>
       <ul>
         <li><strong>Offline / Local Mode:</strong> When used offline without signing in, your topics, subjects, study dates, revision schedules, and notes remain locally on your device in SQLite.</li>
         <li><strong>Optional Account Information:</strong> If you sign in with Google or email, we collect your name, email address, user ID, and optional profile photo URL via Firebase Authentication.</li>
-        <li><strong>Study &amp; Community Data:</strong> When cloud sync is enabled, topics, notes, schedules, developer chat messages, and opt-in public leaderboard nicknames/streaks/XP are stored in Firebase Cloud Firestore. Emails are never displayed publicly on the leaderboard.</li>
+        <li><strong>Study &amp; Community Data:</strong> When cloud sync is enabled, topics, notes, subjects, schedules, focus/study timer logs, developer chat messages, and opt-in public leaderboard nicknames/streaks/XP are stored in Firebase Cloud Firestore. Emails are never displayed publicly on the leaderboard or inside Study Groups.</li>
+        <li><strong>Study Groups &amp; Safety Moderation:</strong> If you create or join an invite-code Study Group (up to 10 members), your display name, daily study duration, streak, cheers, and group chat messages are shared with members of that group and stored in Firebase Cloud Firestore. To prevent spam, harassment, or abuse and keep squads safe, Study Group messages may be reviewed by Reviso moderators, who may delete abusive messages or groups.</li>
         <li><strong>AI Study Coach Messages:</strong> When you send a prompt in the AI Study Coach, your message and a summary of your tracked topics are sent to our AI provider (via OpenRouter API) strictly to generate study answers, active recall quizzes, and mnemonics.</li>
         <li><strong>Analytics &amp; App Diagnostics:</strong> We use privacy-safe Firebase Analytics events (such as onboarding completion, topic added, revision completed, and share card tapped) with advertising ID collection (<code>AD_ID</code>) and ad personalization signals explicitly disabled.</li>
         <li><strong>Voluntary Contributions:</strong> If you choose to make a voluntary contribution via Razorpay or UPI, payment verification is processed securely by the payment provider. Reviso never stores card numbers, CVVs, or UPI PINs.</li>
@@ -56,6 +57,7 @@
         <li>Sync your study history across devices when you choose to sign in.</li>
         <li>Power context-aware active recall quizzes and mnemonics inside the AI Study Coach.</li>
         <li>Operate the optional community streak &amp; XP leaderboard with privacy controls.</li>
+        <li>Operate private invite-code Study Groups and moderate group content for safety and abuse prevention.</li>
         <li>Measure anonymous feature adoption, reliability, and performance to improve the app.</li>
       </ul>
 
